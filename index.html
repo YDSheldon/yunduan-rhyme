@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>韵端 - 歌词韵脚查找</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Yunduan Rhyme</p>
+          <h1>韵端</h1>
+          <p class="tagline">把歌词放进来，韵脚浮出来。</p>
+        </div>
+        <div class="mode-panel" aria-label="押韵模式">
+          <span>押韵模式</span>
+          <div class="segment-control">
+            <button class="mode-button" data-mode="strict">严格</button>
+            <button class="mode-button active" data-mode="pop">流行</button>
+            <button class="mode-button" data-mode="loose">宽松</button>
+          </div>
+          <span>押韵长度</span>
+          <div class="segment-control length-control">
+            <button class="length-button active" data-length="1">单押</button>
+            <button class="length-button" data-length="2">双押</button>
+            <button class="length-button" data-length="3">三押</button>
+            <button class="length-button" data-length="4">四押</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="input-pane">
+          <div class="pane-heading">
+            <h2>歌词</h2>
+            <button id="sampleButton" class="text-button" type="button">示例</button>
+          </div>
+          <textarea id="lyricsInput" spellcheck="false" placeholder="把歌词粘贴到这里，每行一句。"></textarea>
+        </div>
+
+        <div class="analysis-pane">
+          <div class="pane-heading">
+            <h2>韵脚分析</h2>
+            <div class="heading-pills">
+              <span id="libraryStatus" class="meta-pill">拼音库</span>
+              <span id="lineCount" class="meta-pill">0 行</span>
+            </div>
+          </div>
+          <div id="lineResults" class="line-results empty-state">输入歌词后，这里会显示每一句的尾字、拼音和韵组。</div>
+        </div>
+
+        <aside class="side-pane">
+          <div class="pane-heading">
+            <h2>韵组</h2>
+            <span id="rhymePattern" class="meta-pill">-</span>
+          </div>
+          <div id="groupResults" class="group-results"></div>
+
+          <div class="picker-panel">
+            <div class="picker-head">
+              <h2>候选词</h2>
+              <button id="clearPickedButton" class="clear-picked-button" type="button">清空</button>
+            </div>
+            <div id="pickedWords" class="picked-words empty-picked">点击推荐词，把感兴趣的词先放到这里。</div>
+          </div>
+
+          <div class="dictionary-panel">
+            <h2>公开词典</h2>
+            <p>可联网加载 CC-CEDICT 词库，自动按韵母生成押韵推荐。</p>
+            <button id="loadDictionaryButton" class="dictionary-button" type="button">联网加载词库</button>
+            <span id="dictionaryStatus" class="dictionary-status">未加载</span>
+            <a href="https://www.zdic.net/" target="_blank" rel="noreferrer">汉典</a>
+            <a href="https://en.wiktionary.org/wiki/Wiktionary:Main_Page" target="_blank" rel="noreferrer">Wiktionary</a>
+            <a href="https://cc-cedict.org/" target="_blank" rel="noreferrer">CC-CEDICT</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pinyin-pro/3.27.0/index.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
